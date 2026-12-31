@@ -1,0 +1,119 @@
+.pat-zone {
+  position: relative;
+}
+
+.pat-target {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pat-avatar.is-patted {
+  animation: patSquish 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes patSquish {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  40% {
+    transform: scale(1.14, 0.82) translateY(7px);
+  }
+  75% {
+    transform: scale(0.96, 1.04) translateY(-1px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+.santa-hat {
+  position: absolute;
+  top: -62%;
+  right: -26%;
+  width: 132%;
+  max-width: none;
+  height: auto;
+  transform: rotate(22deg);
+  transform-origin: center 60%;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+  z-index: 10;
+}
+
+.pat-hand {
+  position: absolute;
+  top: -46%;
+  left: -14%;
+  width: 120%;
+  height: 120%;
+  background-image: url('/assets/patpat/patpat.png');
+  background-repeat: no-repeat;
+  background-size: 500% 100%;
+  background-position: 0% 0%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+  transition: opacity 0.14s ease;
+}
+
+.pat-hand.is-visible {
+  opacity: 1;
+}
+
+.pat-hand.is-patting {
+  animation: patSprite 0.2s linear 1 forwards;
+}
+
+@keyframes patSprite {
+  0%, 19.99% {
+    background-position: 0% 0%;
+  }
+  20%, 39.99% {
+    background-position: 25% 0%;
+  }
+  40%, 59.99% {
+    background-position: 50% 0%;
+  }
+  60%, 79.99% {
+    background-position: 75% 0%;
+  }
+  80%, 100% {
+    background-position: 100% 0%;
+  }
+}
+
+.pat-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.pat-particle {
+  position: absolute;
+  opacity: 0;
+  animation: patParticleFloat 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes patParticleFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.35) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(var(--scale)) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pat-avatar.is-patted,
+  .pat-hand.is-patting,
+  .pat-particle {
+    animation: none;
+  }
+}

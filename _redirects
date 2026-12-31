@@ -1,0 +1,21 @@
+/                       /htmls/                       302
+/index.html             /htmls/                       302
+/projects               /htmls/projects               302
+/projects.html          /htmls/projects               302
+/repo                   /htmls/repo                   302
+/repo.html              /htmls/repo                   302
+/releases               /htmls/releases               302
+/releases.html          /htmls/releases               302
+/github                 /htmls/github                 302
+/github.html            /htmls/github                 302
+/github/org/:org        /htmls/github/org/:org        302
+/github/:user           /htmls/github/:user           302
+
+/htmls/github/org/:org  /htmls/github.html            200
+/htmls/github/:user     /htmls/github.html            200
+/htmls/github           /htmls/github.html            200
+/htmls/projects         /htmls/projects.html          200
+/htmls/repo             /htmls/repo.html              200
+/htmls/releases         /htmls/releases.html          200
+/htmls                  /htmls/index.html             200
+/htmls/                 /htmls/index.html             200

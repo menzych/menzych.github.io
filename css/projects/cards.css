@@ -1,0 +1,121 @@
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: rgba(11, 8, 20, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: projectCardIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 139, 250, 0.42);
+  box-shadow: 0 16px 36px rgba(88, 28, 135, 0.22);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid rgba(167, 139, 250, 0.7);
+  outline-offset: 2px;
+}
+
+@keyframes projectCardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+}
+
+.project-owner-avatar {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.project-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  flex-shrink: 0;
+}
+
+.project-title {
+  margin-top: 0.85rem;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.project-card:hover .project-title {
+  color: #ddd6fe;
+}
+
+.project-desc {
+  margin-top: 0.55rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(212, 212, 216, 0.82);
+}
+
+.project-desc--empty {
+  color: rgba(161, 161, 170, 0.55);
+  font-style: italic;
+}
+
+.project-meta {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+}
+
+.project-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project-lang-swatch {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 3px;
+  flex-shrink: 0;
+}

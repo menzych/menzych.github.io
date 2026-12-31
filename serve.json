@@ -1,0 +1,26 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/", "destination": "/htmls/", "type": 302 },
+    { "source": "/index.html", "destination": "/htmls/", "type": 302 },
+    { "source": "/projects", "destination": "/htmls/projects", "type": 302 },
+    { "source": "/projects.html", "destination": "/htmls/projects", "type": 302 },
+    { "source": "/repo", "destination": "/htmls/repo", "type": 302 },
+    { "source": "/repo.html", "destination": "/htmls/repo", "type": 302 },
+    { "source": "/releases", "destination": "/htmls/releases", "type": 302 },
+    { "source": "/releases.html", "destination": "/htmls/releases", "type": 302 },
+    { "source": "/github", "destination": "/htmls/github", "type": 302 },
+    { "source": "/github.html", "destination": "/htmls/github", "type": 302 },
+    { "source": "/github/org/:org", "destination": "/htmls/github/org/:org", "type": 302 },
+    { "source": "/github/:user", "destination": "/htmls/github/:user", "type": 302 }
+  ],
+  "rewrites": [
+    { "source": "/htmls/github/org/:org", "destination": "/htmls/github.html" },
+    { "source": "/htmls/github/:user", "destination": "/htmls/github.html" },
+    { "source": "/htmls/github", "destination": "/htmls/github.html" },
+    { "source": "/htmls/projects", "destination": "/htmls/projects.html" },
+    { "source": "/htmls/repo", "destination": "/htmls/repo.html" },
+    { "source": "/htmls/releases", "destination": "/htmls/releases.html" },
+    { "source": "/htmls", "destination": "/htmls/index.html" }
+  ]
+}

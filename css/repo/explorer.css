@@ -1,0 +1,196 @@
+.gh-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gh-branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: #f4f4f5;
+  background: rgba(15, 10, 28, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.gh-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #a1a1aa;
+}
+
+.gh-crumb-btn {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.45rem;
+  color: #c4b5fd;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gh-crumb-btn:hover {
+  background: rgba(139, 92, 246, 0.2);
+  color: #ffffff;
+}
+
+.gh-crumb-current {
+  padding: 0.15rem 0.4rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.gh-box-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.1rem;
+  background: rgba(139, 92, 246, 0.08);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+}
+
+.gh-file-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.62rem 1.1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #e4e4e7;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.09);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gh-file-row:last-child {
+  border-bottom: none;
+}
+
+.gh-file-row:hover {
+  background: rgba(139, 92, 246, 0.12);
+  color: #ffffff;
+}
+
+.gh-file-name {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  word-break: break-all;
+}
+
+.gh-file-size {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #71717a;
+  flex-shrink: 0;
+}
+
+.gh-blob-tabs {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 0.55rem;
+  background: rgba(4, 3, 12, 0.7);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.gh-blob-tab {
+  padding: 0.22rem 0.65rem;
+  border-radius: 0.42rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gh-blob-tab.is-active {
+  background: rgba(139, 92, 246, 0.3);
+  color: #ffffff;
+}
+
+.gh-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #d4d4d8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gh-btn-ghost:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(167, 139, 250, 0.42);
+  color: #ffffff;
+}
+
+.gh-code-scroll {
+  overflow-x: auto;
+  background: rgba(6, 4, 15, 0.85);
+}
+
+.gh-code-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.gh-code-table tr:hover {
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.gh-line-num {
+  width: 1%;
+  min-width: 3rem;
+  padding: 0 0.9rem 0 0.75rem;
+  text-align: right;
+  vertical-align: top;
+  color: #52526b;
+  user-select: none;
+  border-right: 1px solid rgba(167, 139, 250, 0.08);
+}
+
+.gh-line-code {
+  padding: 0 1rem;
+  white-space: pre;
+  color: #e9e6f7;
+  tab-size: 2;
+}
+
+.gh-image-preview {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.03) 0% 25%, transparent 0% 50%) 50% / 18px 18px;
+}
+
+.gh-image-preview img {
+  max-width: 100%;
+  max-height: 68vh;
+  border-radius: 0.75rem;
+  object-fit: contain;
+}
+
+.gh-empty-state {
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #a1a1aa;
+}

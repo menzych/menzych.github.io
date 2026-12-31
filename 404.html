@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>menzych</title>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var suffix = (window.location.search || '') + (window.location.hash || '');
+
+      if (!/^\/htmls(?:\/|$)/i.test(p)) {
+        var clean = p.replace(/\.html$/i, '');
+        if (
+          clean === '/' ||
+          /^\/(?:index|projects|repo|releases)(?:\/)?$/i.test(clean) ||
+          /^\/github(?:\/(?:org\/)?[\w.-]+)?\/?$/i.test(clean)
+        ) {
+          var nextPath = clean === '/' || /^\/index\/?$/i.test(clean) ? '/htmls/' : '/htmls' + clean;
+          window.location.replace(nextPath + suffix);
+          return;
+        }
+      }
+
+      if (/^\/HTMLs(?:\/|$)/.test(p)) {
+        window.location.replace(p.replace(/^\/HTMLs/, '/htmls') + suffix);
+        return;
+      }
+
+      var target = null;
+      if (/^\/htmls\/github(?:\/(?:org\/)?[\w.-]+)?\/?$/i.test(p)) {
+        target = '/htmls/github.html';
+      } else if (/^\/htmls\/(projects|repo|releases)\/?$/i.test(p)) {
+        target = '/htmls/' + p.match(/^\/htmls\/(projects|repo|releases)\/?$/i)[1].toLowerCase() + '.html';
+      } else if (/^\/htmls\/?$/i.test(p)) {
+        target = '/htmls/index.html';
+      }
+
+      if (target) {
+        fetch(target)
+          .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+          .then(function (html) {
+            document.open();
+            document.write(html);
+            document.close();
+          })
+          .catch(function () {});
+      }
+    })();
+
+</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/base/reset.css" />
+</head>
+<body class="font-sans antialiased min-h-screen flex items-center justify-center px-4 text-center">
+  <div class="max-w-md p-8 rounded-3xl bg-[#0b0814]/90 border border-white/10">
+    <div class="font-mono text-5xl font-bold text-violet-400">404</div>
+    <h1 class="mt-3 text-xl font-bold text-white">Страница не найдена</h1>
+    <p class="mt-2 text-sm text-zinc-400">Такого пути на сайте нет.</p>
+    <a href="/htmls/" class="mt-6 inline-flex items-center px-6 py-2.5 rounded-full bg-white text-[#0b0814] font-semibold text-sm hover:bg-violet-100 transition-all">
+      На главную
+    </a>
+  </div>
+</body>
+</html>

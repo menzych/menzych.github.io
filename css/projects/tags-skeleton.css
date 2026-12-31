@@ -1,0 +1,72 @@
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.project-tags:empty {
+  display: none;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+}
+
+.project-tag--more {
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.project-skeleton {
+  height: 12.5rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    110deg,
+    rgba(15, 11, 28, 0.75) 25%,
+    rgba(139, 92, 246, 0.14) 50%,
+    rgba(15, 11, 28, 0.75) 75%
+  );
+  background-size: 200% 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: projectShimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes projectShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.project-empty {
+  grid-column: 1 / -1;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border-radius: 1.5rem;
+  background: rgba(11, 8, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .project-skeleton {
+    animation: none;
+  }
+}

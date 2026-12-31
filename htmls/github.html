@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>menzych</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/core/tailwind-config.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/base/reset.css" />
+  <link rel="stylesheet" href="/css/repo/layout.css" />
+  <link rel="stylesheet" href="/css/shared/markdown.css" />
+  <link rel="stylesheet" href="/css/shared/hljs-theme.css" />
+  <link rel="stylesheet" href="/css/github/layout.css" />
+  <link rel="stylesheet" href="/css/github/tabs-repos.css" />
+  <link rel="stylesheet" href="/css/github/contrib-activity.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js" defer></script>
+</head>
+<body class="font-sans antialiased selection:bg-violet-500/35 selection:text-white">
+
+  <canvas id="dither-canvas" class="fixed inset-0 w-full h-full -z-20 pointer-events-none"></canvas>
+  <div class="fixed inset-0 -z-10 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(5,3,10,0.42)_0%,rgba(3,2,7,0.72)_75%,rgba(3,2,7,0.92)_100%)]"></div>
+  <canvas id="snow-canvas" class="fixed inset-0 w-full h-full z-50 pointer-events-none"></canvas>
+
+  <header class="fixed top-4 sm:top-6 left-0 right-0 z-40 px-4 flex justify-center">
+    <div class="relative w-full max-w-3xl">
+      <nav data-snow-surface data-snow-radius="26" data-snow-max="18" data-snow-inset="8" class="relative flex items-center justify-between px-4 sm:px-5 py-2 rounded-full bg-[#0b0814]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.65)]">
+
+        <a href="/htmls/" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-8 h-8 rounded-full border border-violet-300/30 flex items-center justify-center overflow-hidden">
+            <img src="/assets/imgs/Comp%201_00000.jpg" alt="menzych" class="w-full h-full object-cover" />
+          </div>
+          <span class="font-display font-extrabold tracking-wide text-sm sm:text-base text-white group-hover:text-violet-300 transition-colors">
+            menzych
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+          <a href="/htmls/#top" class="hover:text-white transition-colors">Главная</a>
+          <a href="/htmls/projects" class="hover:text-white transition-colors">Проекты</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="/htmls/github" class="px-4 py-1.5 rounded-full bg-violet-300 text-[#0b0814] font-semibold text-sm hover:bg-white active:scale-95 transition-all">
+            GitHub
+          </a>
+
+          <button id="mobile-menu-btn" aria-label="Меню" class="md:hidden p-2 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" data-snow-surface data-snow-radius="24" data-snow-max="14" data-snow-inset="8" class="hidden md:hidden mt-2 p-3 rounded-3xl bg-[#0b0814]/95 backdrop-blur-xl border border-white/10 shadow-2xl">
+        <div class="flex flex-col gap-1 text-center text-sm font-medium text-zinc-300">
+          <a href="/htmls/#top" class="py-2.5 rounded-2xl hover:bg-white/5 hover:text-white mobile-nav-link">Главная</a>
+          <a href="/htmls/projects" class="py-2.5 rounded-2xl hover:bg-white/5 hover:text-white mobile-nav-link">Проекты</a>
+          <a href="/htmls/github" class="py-2.5 rounded-2xl bg-white/5 text-white mobile-nav-link">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-20 min-h-screen pt-28 sm:pt-32 pb-24 px-4">
+    <div class="max-w-6xl mx-auto">
+
+      <div id="gh-back-bar" class="mb-5 hidden">
+        <button id="gh-back-to-user" type="button" class="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-violet-300 hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Назад к профилю menzych</span>
+        </button>
+      </div>
+
+      <div class="ghp-layout">
+
+        <aside class="ghp-sidebar">
+          <div data-snow-surface data-snow-radius="22" data-snow-max="14" data-snow-inset="14" class="ghp-card ghp-profile-card">
+            <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
+              <div class="ghp-avatar-wrap">
+                <img id="ghp-avatar" src="/assets/imgs/Comp%201_00000.jpg" alt="menzych" class="ghp-avatar" />
+              </div>
+
+              <div class="mt-4 w-full">
+                <div class="flex items-center justify-center lg:justify-start gap-2 flex-wrap">
+                  <h1 id="ghp-name" class="ghp-name">Загрузка…</h1>
+                  <span id="ghp-kind-badge" class="ghp-badge hidden">Org</span>
+                </div>
+                <div id="ghp-login" class="ghp-login">@menzych</div>
+              </div>
+
+              <p id="ghp-bio" class="ghp-bio"></p>
+
+              <a id="ghp-external" href="/htmls/projects" class="ghp-open-btn mt-4 w-full">
+                <span>Все проекты</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <div id="ghp-stats" class="ghp-stats"></div>
+              <div id="ghp-details" class="ghp-details"></div>
+            </div>
+
+            <div id="ghp-side-orgs-wrap" class="hidden">
+              <div class="ghp-divider"></div>
+              <h2 class="ghp-side-title">Организации</h2>
+              <div id="ghp-side-orgs" class="ghp-org-icons"></div>
+            </div>
+
+            <div id="ghp-side-members-wrap" class="hidden">
+              <div class="ghp-divider"></div>
+              <h2 id="ghp-members-title" class="ghp-side-title">Участники</h2>
+              <div id="ghp-side-members" class="ghp-org-icons"></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="ghp-main">
+
+          <div class="ghp-tabs-bar">
+            <div class="ghp-tabs" role="tablist">
+              <button type="button" class="ghp-tab is-active" data-tab="overview" role="tab" aria-selected="true">
+                <span>Обзор</span>
+              </button>
+              <button type="button" class="ghp-tab" data-tab="repos" role="tab" aria-selected="false">
+                <span>Репозитории</span>
+                <span id="ghp-tab-repos-count" class="ghp-tab-count">0</span>
+              </button>
+              <button type="button" class="ghp-tab" data-tab="orgs" role="tab" aria-selected="false" id="ghp-tab-orgs-btn">
+                <span>Организации</span>
+                <span id="ghp-tab-orgs-count" class="ghp-tab-count">0</span>
+              </button>
+            </div>
+
+            <button id="ghp-refresh-btn" type="button" class="ghp-refresh-btn" title="Обновить данные с GitHub">
+              Обновить
+            </button>
+          </div>
+
+          <div id="ghp-panel-overview" class="ghp-panel">
+
+            <article id="ghp-readme-card" data-snow-surface data-snow-radius="20" data-snow-max="14" data-snow-inset="14" class="ghp-card hidden">
+              <div class="ghp-box-header">
+                <div class="flex items-center gap-2 font-mono text-xs text-violet-200">
+                  <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
+                  </svg>
+                  <span id="ghp-readme-path">menzych / README.md</span>
+                </div>
+                <a id="ghp-readme-open" href="/htmls/repo" class="font-mono text-xs text-zinc-400 hover:text-violet-200 transition-colors">
+                  Открыть репо →
+                </a>
+              </div>
+              <div id="ghp-readme-body" class="markdown-body"></div>
+            </article>
+
+            <div id="ghp-pinned-section">
+              <div class="ghp-section-head">
+                <h2 id="ghp-pinned-title" class="ghp-section-title">Закреплённые</h2>
+                <button id="ghp-view-all-repos" type="button" class="font-mono text-xs text-violet-300 hover:text-white transition-colors">
+                  Все репозитории →
+                </button>
+              </div>
+              <div id="ghp-pinned-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start"></div>
+            </div>
+
+            <section id="ghp-contrib-section" data-snow-surface data-snow-radius="20" data-snow-max="14" data-snow-inset="14" class="ghp-card">
+              <div class="ghp-box-header">
+                <span id="ghp-contrib-heading" class="font-mono text-xs text-zinc-200">График активности за последний год</span>
+              </div>
+              <div class="ghp-contrib-wrap">
+                <canvas id="ghp-contrib-canvas" class="ghp-contrib-canvas"></canvas>
+                <div class="ghp-contrib-legend">
+                  <span>Less</span>
+                  <span class="ghp-legend-cell" style="background: rgba(255,255,255,0.06)"></span>
+                  <span class="ghp-legend-cell" style="background: rgba(139,92,246,0.3)"></span>
+                  <span class="ghp-legend-cell" style="background: rgba(167,139,250,0.55)"></span>
+                  <span class="ghp-legend-cell" style="background: rgba(192,132,252,0.8)"></span>
+                  <span class="ghp-legend-cell" style="background: #d8b4fe"></span>
+                  <span>More</span>
+                </div>
+              </div>
+            </section>
+
+            <section id="ghp-activity-section">
+              <div class="ghp-section-head">
+                <h2 class="ghp-section-title">Активность</h2>
+                <span id="ghp-activity-sub" class="ghp-section-count"></span>
+              </div>
+              <div id="ghp-activity-list" class="ghp-timeline"></div>
+            </section>
+          </div>
+
+          <div id="ghp-panel-repos" class="ghp-panel hidden">
+            <div class="ghp-repos-toolbar">
+              <input id="ghp-repo-search" type="search" placeholder="Найти репозиторий…" class="ghp-search-input" />
+              <span id="ghp-repos-count" class="ghp-section-count"></span>
+            </div>
+            <div id="ghp-repos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start" aria-live="polite"></div>
+          </div>
+
+          <div id="ghp-panel-orgs" class="ghp-panel hidden">
+            <div id="ghp-orgs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/core/dither.js" defer></script>
+  <script src="/js/core/snow-sprites.js" defer></script>
+  <script src="/js/core/snow-surfaces.js" defer></script>
+  <script src="/js/core/snow.js" defer></script>
+  <script src="/js/core/smooth-scroll.js" defer></script>
+  <script src="/js/shared/gh-utils.js" defer></script>
+  <script src="/js/shared/gh-markdown.js" defer></script>
+  <script src="/js/github/api.js" defer></script>
+  <script src="/js/github/contrib.js" defer></script>
+  <script src="/js/github/render.js" defer></script>
+  <script src="/js/github/index.js" defer></script>
+  <script src="/js/core/main.js" defer></script>
+</body>
+</html>

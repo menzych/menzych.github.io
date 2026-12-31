@@ -1,0 +1,65 @@
+.about-fade {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.about-fade.about-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.type-char {
+  display: inline;
+  opacity: 0;
+  animation: typeCharIn 0.24s ease forwards;
+}
+
+@keyframes typeCharIn {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background-color: #a78bfa;
+  box-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
+  animation: cursorBlink 0.75s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.typing-cursor.cursor-done {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes cursorBlink {
+  0%, 45% {
+    opacity: 1;
+  }
+  55%, 100% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fade {
+    transition: none;
+  }
+  .type-char {
+    opacity: 1;
+    animation: none;
+  }
+  .typing-cursor {
+    display: none;
+  }
+}

@@ -1,0 +1,263 @@
+.ghp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.ghp-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.16);
+}
+
+.ghp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ghp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ghp-tab:hover {
+  background: rgba(139, 92, 246, 0.1);
+  color: #f4f4f5;
+}
+
+.ghp-tab.is-active {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #ffffff;
+}
+
+.ghp-tab-count {
+  padding: 0.05rem 0.45rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #ddd6fe;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ghp-refresh-btn {
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #d4d4d8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ghp-refresh-btn:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #ffffff;
+}
+
+.ghp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ghp-panel.hidden {
+  display: none;
+}
+
+.ghp-box-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.15rem;
+  background: rgba(139, 92, 246, 0.08);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+}
+
+.ghp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.ghp-section-title {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ghp-section-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: #a1a1aa;
+}
+
+.ghp-repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem 1.25rem;
+  border-radius: 1.1rem;
+  background: rgba(11, 8, 22, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ghp-repo-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 12px 28px rgba(88, 28, 135, 0.2);
+}
+
+.ghp-repo-title {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #c4b5fd;
+  word-break: break-word;
+  transition: color 0.15s ease;
+}
+
+.ghp-repo-card:hover .ghp-repo-title {
+  color: #ffffff;
+}
+
+.ghp-repo-desc {
+  margin-top: 0.4rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(212, 212, 216, 0.82);
+}
+
+.ghp-repo-desc--empty {
+  color: rgba(161, 161, 170, 0.55);
+  font-style: italic;
+}
+
+.ghp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+}
+
+.ghp-tag {
+  padding: 0.14rem 0.5rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+}
+
+.ghp-tag--more {
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.ghp-repo-meta {
+  margin-top: 0.95rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #a1a1aa;
+}
+
+.ghp-repos-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ghp-search-input {
+  flex: 1;
+  min-width: 210px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+  color: #f4f4f5;
+  background: rgba(11, 8, 22, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ghp-search-input:focus {
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.ghp-org-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1.15rem;
+  background: rgba(11, 8, 22, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ghp-org-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 139, 250, 0.48);
+  box-shadow: 0 12px 28px rgba(88, 28, 135, 0.22);
+}
+
+.ghp-org-card-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ghp-empty {
+  grid-column: 1 / -1;
+  padding: 1.85rem 1.25rem;
+  text-align: center;
+  border-radius: 1.15rem;
+  background: rgba(11, 8, 22, 0.84);
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #a1a1aa;
+}

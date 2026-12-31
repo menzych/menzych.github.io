@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>menzych</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/core/tailwind-config.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/base/reset.css" />
+  <link rel="stylesheet" href="/css/components/about.css" />
+  <link rel="stylesheet" href="/css/components/patpat.css" />
+  <link rel="stylesheet" href="/css/components/links.css" />
+</head>
+<body class="font-sans antialiased selection:bg-violet-500/35 selection:text-white">
+
+  <canvas id="dither-canvas" class="fixed inset-0 w-full h-full -z-20 pointer-events-none"></canvas>
+
+  <div class="fixed inset-0 -z-10 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(5,3,10,0.42)_0%,rgba(3,2,7,0.72)_75%,rgba(3,2,7,0.92)_100%)]"></div>
+
+  <canvas id="snow-canvas" class="fixed inset-0 w-full h-full z-50 pointer-events-none"></canvas>
+
+  <header class="fixed top-4 sm:top-6 left-0 right-0 z-40 px-4 flex justify-center">
+    <div class="relative w-full max-w-3xl">
+
+      <nav data-snow-surface data-snow-radius="26" data-snow-max="18" data-snow-inset="8" class="relative flex items-center justify-between px-4 sm:px-5 py-2 rounded-full bg-[#0b0814]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.65)]">
+
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-8 h-8 rounded-full border border-violet-300/30 flex items-center justify-center overflow-hidden">
+            <img src="/assets/imgs/Comp%201_00000.jpg" alt="menzych" class="w-full h-full object-cover" />
+          </div>
+          <span class="font-display font-extrabold tracking-wide text-sm sm:text-base text-white group-hover:text-violet-300 transition-colors">
+            menzych
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+          <a href="#top" class="hover:text-white transition-colors">Главная</a>
+          <a href="/htmls/projects" class="hover:text-white transition-colors">Проекты</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="/htmls/github" class="px-4 py-1.5 rounded-full bg-white text-[#0b0814] font-semibold text-sm hover:bg-violet-100 active:scale-95 transition-all">
+            GitHub
+          </a>
+
+          <button id="mobile-menu-btn" aria-label="Меню" class="md:hidden p-2 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" data-snow-surface data-snow-radius="24" data-snow-max="14" data-snow-inset="8" class="hidden md:hidden mt-2 p-3 rounded-3xl bg-[#0b0814]/95 backdrop-blur-xl border border-white/10 shadow-2xl">
+        <div class="flex flex-col gap-1 text-center text-sm font-medium text-zinc-300">
+          <a href="#top" class="py-2.5 rounded-2xl hover:bg-white/5 hover:text-white mobile-nav-link">Главная</a>
+          <a href="/htmls/projects" class="py-2.5 rounded-2xl hover:bg-white/5 hover:text-white mobile-nav-link">Проекты</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-20">
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-20 text-center">
+      <div class="max-w-3xl mx-auto flex flex-col items-center">
+
+        <div id="pat-zone" class="pat-zone mb-7 select-none">
+          <div id="pat-target" role="button" tabindex="0" aria-label="Погладить menzych" title="Погладить (PatPat)" class="pat-target rounded-[1.5rem] rotate-3 hover:rotate-0 transition-transform duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70">
+            <div id="pat-avatar" class="pat-avatar relative w-20 h-20 sm:w-24 sm:h-24">
+              <div class="w-full h-full rounded-[1.5rem] overflow-hidden shadow-[0_12px_35px_rgba(139,92,246,0.28)]">
+                <img src="/assets/imgs/Comp%201_00000.jpg" alt="Аватар menzych" draggable="false" class="w-full h-full object-cover" />
+              </div>
+              <img src="/assets/imgs/pngwing.com.png" alt="" aria-hidden="true" draggable="false" class="santa-hat pointer-events-none select-none" />
+            </div>
+          </div>
+        </div>
+
+        <h1 class="font-display font-black text-4xl sm:text-6xl md:text-[4rem] leading-[1.08] tracking-tight text-white">
+          Хаюшки, я <span class="bg-gradient-to-r from-violet-300 via-purple-400 to-indigo-400 bg-clip-text text-transparent">menzych!</span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-zinc-300/80">
+          Главное достижение жизни — победил бюрократию GitHub.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="/htmls/projects" data-snow-surface data-snow-radius="26" data-snow-max="14" data-snow-inset="8" class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-[#0b0814] font-semibold text-sm sm:text-base hover:bg-violet-100 active:scale-95 transition-all">
+            <span>Мои проекты</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </a>
+
+          <a href="/htmls/github" data-snow-surface data-snow-radius="26" data-snow-max="14" data-snow-inset="8" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0e0a1a]/75 backdrop-blur-md border border-white/15 text-zinc-200 font-medium text-sm sm:text-base hover:bg-white/10 hover:text-white active:scale-95 transition-all">
+            <span>GitHub</span>
+            <span class="font-mono text-xs text-violet-300">&lt;/&gt;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="links" class="py-12 sm:py-16 px-4 max-w-4xl mx-auto">
+      <h2 class="font-display font-black text-3xl sm:text-4xl tracking-tight text-white mb-8 text-center sm:text-left">
+        Ссылки на всё важное
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+
+        <div data-snow-surface data-snow-radius="20" data-snow-max="16" data-snow-inset="14" class="links-card">
+          <h3 class="links-card-title">menzych</h3>
+          <div class="links-list">
+            <a href="https://www.youtube.com/@im.menzych" target="_blank" rel="noopener noreferrer" class="links-item">
+              <svg class="links-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z" />
+              </svg>
+              <span>YouTube</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@h1onix" target="_blank" rel="noopener noreferrer" class="links-item">
+              <svg class="links-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z" />
+              </svg>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-snow-surface data-snow-radius="20" data-snow-max="16" data-snow-inset="14" class="links-card">
+          <h3 class="links-card-title">Код и проекты</h3>
+          <div class="links-list">
+            <a href="/htmls/projects" class="links-item">
+              <svg class="links-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+              </svg>
+              <span>Мои проекты</span>
+            </a>
+
+            <a href="/htmls/github" class="links-item">
+              <svg class="links-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+              </svg>
+              <span>Профиль GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-16 sm:py-24 pb-24 sm:pb-28 px-4 max-w-4xl mx-auto">
+      <div class="flex items-center justify-center gap-2.5 mb-8">
+        <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path stroke-linecap="round" d="M12 16v-4m0-4h.01" />
+        </svg>
+        <h2 id="about-title" class="about-fade font-display font-bold text-2xl sm:text-3xl text-white">Обо мне</h2>
+      </div>
+
+      <div data-snow-surface data-snow-radius="24" data-snow-max="20" data-snow-inset="8" class="relative p-7 sm:p-10 rounded-3xl bg-[#0b0814]/80 backdrop-blur-xl border border-white/10">
+
+        <div id="about-intro" class="about-fade text-sm sm:text-base leading-relaxed text-zinc-300/90 max-w-2xl mx-auto text-center">
+          <p>
+            Я на 75% программист, а на 25% — вайбкодер. Сразу говорю: не буду тут перед вами распинаться, а просто подведу небольшие итоги года. Вот так вот обманул, получается.
+          </p>
+        </div>
+
+        <div id="about-recap" class="about-fade hidden space-y-4 text-sm sm:text-base leading-relaxed text-zinc-300/90 max-w-2xl mx-auto text-center sm:text-left">
+          <p>
+            Первые 4 месяца не было ничего интересного — самое интересное началось с марта. Я, насмотревшись
+            <a href="https://www.youtube.com/@MakuAdarii" target="_blank" rel="noopener noreferrer" class="text-violet-300 underline decoration-violet-400/50 underline-offset-4 hover:text-violet-200 hover:decoration-violet-300 transition-colors">Марка Аддерли</a>,
+            решил начать изучать C#, и первой моей программой на нём был блокиратор Яндекса.
+          </p>
+          <p>
+            А потом началось лето, и мне начали попадаться видео про Linux. Правда, я решил с ним повременить до августа, и вот он наступил. В качестве первого дистрибутива я выбрал Debian. Вдаваться в подробности не буду, но мне понравилось.
+          </p>
+          <p>
+            Когда я заходил на GitHub, он потребовал код активации, а доступа к аутентификатору не было. А коды доступа я забыл. И побежал писать на почту — мне его восстановили только в декабре… Зато я набрал первые 3000 коммитов в профиле.
+          </p>
+          <p>
+            Ну и, собственно, всё. <span id="new-year-greeting" class="text-violet-200 font-medium">С наступающим Новым годом!</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/core/dither.js" defer></script>
+  <script src="/js/core/snow-sprites.js" defer></script>
+  <script src="/js/core/snow-surfaces.js" defer></script>
+  <script src="/js/core/snow.js" defer></script>
+  <script src="/js/core/smooth-scroll.js" defer></script>
+  <script src="/js/core/about.js" defer></script>
+  <script src="/js/core/patpat.js" defer></script>
+  <script src="/js/core/main.js" defer></script>
+</body>
+</html>
